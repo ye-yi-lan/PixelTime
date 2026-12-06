@@ -1,0 +1,89 @@
+#include "Setting/Setting_menu.h"
+#include "Setting/Config_manager.h"
+
+extern Hardware_key hardware_keys[4];
+
+Setting_menu::Setting_menu()
+{
+    key_goback.off();
+    key_goback.set_key(&hardware_keys[0]);
+    key_goback.set_click_function([&]() { go_back = true; });
+
+    key_gointo.off();
+    key_gointo.set_key(&hardware_keys[3]);
+    key_gointo.set_click_function([&]() {
+        is_in_kids = true;
+        run_kids_enter = true;
+    });
+
+    key_moveup.off();
+    key_moveup.set_key(&hardware_keys[1]);
+    key_moveup.set_click_function([&]() { pos = (pos + 1) % kids.size(); });
+
+    key_movedown.off();
+    key_movedown.set_key(&hardware_keys[2]);
+    key_movedown.set_click_function([&]() { pos = (pos - 1 + pos) % kids.size(); });
+}
+
+Setting_menu::~Setting_menu()
+{
+    for (auto &i : kids)
+    {
+        delete i;
+    }
+}
+
+void Setting_menu::update()
+{
+    if (is_in_kids)
+    {
+        if (run_kids_enter)
+        {
+            kids[pos]->enter();
+            run_kids_enter = false;
+        }
+        kids[pos]->update();
+        if (kids[pos]->get_go_back())
+        {
+            is_in_kids = false;
+            kids[pos]->exist();
+        }
+        return;
+    }
+    key_goback.update();
+    key_gointo.update();
+    key_moveup.update();
+    key_movedown.update();
+}
+
+void Setting_menu::draw()
+{
+    if (is_in_kids)
+    {
+        kids[pos]->draw();
+        return;
+    }
+    //...
+    // Config_manager::rt()->get("")
+}
+
+void Setting_menu::enter()
+{
+    key_goback.on();
+    key_gointo.on();
+    key_moveup.on();
+    key_movedown.on();
+}
+
+void Setting_menu::exist()
+{
+    key_goback.off();
+    key_gointo.off();
+    key_moveup.off();
+    key_movedown.off();
+}
+
+void Setting_menu::link_kid(Setting_node *node)
+{
+    kids.push_back(node);
+}
