@@ -12,6 +12,8 @@ class Setting_data : public Setting_node
     ~Setting_data();
     void update() override;
     void draw() override;
+    void enter() override;
+    void exist() override;
 
   private:
     int val_buf;

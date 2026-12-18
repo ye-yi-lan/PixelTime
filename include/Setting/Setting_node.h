@@ -26,8 +26,29 @@ class Setting_node
         go_back = false;
         return t;
     }
-    std::string get_name(){
-      return name;
+    std::string get_name()
+    {
+        return name;
+    }
+    std::string set_name(const std::string &str)
+    {
+        name = str;
+        return name;
+    }
+    void set_path(Setting_node *father, const std::string &str)
+    {
+        if (father->path == "")
+        {
+            path = str;
+        }
+        else
+        {
+            path = father->path + "." + str;
+        }
+    }
+    void set_path(const std::string &str)
+    {
+        path = str;
     }
 
   protected:

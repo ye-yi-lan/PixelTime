@@ -26,12 +26,15 @@ class Scene
 };
 
 /*
+#ifndef _SCNENE_SETTING_H_
+#define _SCNENE_SETTING_H_
+
 #include "Scene.h"
 
-class Scene_menu : public Scene
+class Scene_setting : public Scene
 {
   public:
-    Scene_menu();
+    Scene_setting();
     void init();
     void enter();
     void update();
@@ -41,48 +44,51 @@ class Scene_menu : public Scene
   private:
 };
 
-#include "Scene_manager.h"
-#include "Scene_menu.h"
+#endif
+
+
+#include "Scene\Scene_setting.h"
+#include "Scene\Scene_manager.h"
 #include <Arduino.h>
 
 extern Hardware_key hardware_keys[4];
 
-Scene_menu::Scene_menu()
+Scene_setting::Scene_setting()
 {
 }
 
-void Scene_menu::init()
+void Scene_setting::init()
 {
 #ifdef DEBUG
-    Serial.printf("****init scene: menu\n");
+    Serial.printf("****init scene: setting\n");
 #endif
 }
 
-void Scene_menu::enter()
+void Scene_setting::enter()
 {
 #ifdef DEBUG
-    Serial.printf("****enter scene: menu\n");
+    Serial.printf("****enter scene: setting\n");
 #endif
 }
 
-void Scene_menu::update()
+void Scene_setting::update()
 {
 #ifdef DEBUG
-    Serial.printf("=====scene:menu=====\n----update----\n");
+    Serial.printf("=====scene:setting=====\n----update----\n");
 #endif
 }
 
-void Scene_menu::draw()
+void Scene_setting::draw()
 {
 #ifdef DEBUG
     Serial.printf("----draw----\n");
 #endif
 }
 
-void Scene_menu::exist()
+void Scene_setting::exist()
 {
 #ifdef DEBUG
-    Serial.printf("****exist scene: menu\n");
+    Serial.printf("****exist scene: setting\n");
 #endif
 }
 

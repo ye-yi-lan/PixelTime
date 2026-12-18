@@ -72,6 +72,14 @@ void setup()
 void loop()
 {
     unsigned long begin_time = millis();
+#ifdef DEBUG
+    static unsigned long last_print = 0;
+    if (begin_time - last_print > 5000)
+    {
+        last_print = begin_time;
+        Serial.printf("[STACK] high_water=%u\n", uxTaskGetStackHighWaterMark(NULL));
+    }
+#endif
 
 #ifdef DEBUG
     if (Serial.available())

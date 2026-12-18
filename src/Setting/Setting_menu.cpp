@@ -1,10 +1,14 @@
 #include "Setting/Setting_menu.h"
 #include "Setting/Config_manager.h"
+#include <Arduino.h>
 
 extern Hardware_key hardware_keys[4];
 
 Setting_menu::Setting_menu()
 {
+
+    type = Setting_node_type::menu;
+
     key_goback.off();
     key_goback.set_key(&hardware_keys[0]);
     key_goback.set_click_function([&]() { go_back = true; });
@@ -18,11 +22,33 @@ Setting_menu::Setting_menu()
 
     key_moveup.off();
     key_moveup.set_key(&hardware_keys[1]);
-    key_moveup.set_click_function([&]() { pos = (pos + 1) % kids.size(); });
+    key_moveup.set_click_function([&]() {
+        pos = (pos + 1) % kids.size();
+        if (kids[pos]->get_name().size() > 6)
+        {
+            screen.set_scroll_on();
+        }
+        else
+        {
+            screen.set_scroll_off();
+        }
+    });
 
     key_movedown.off();
     key_movedown.set_key(&hardware_keys[2]);
-    key_movedown.set_click_function([&]() { pos = (pos - 1 + pos) % kids.size(); });
+    key_movedown.set_click_function([&]() {
+        pos = (pos + kids.size() - 1) % kids.size();
+        if (kids[pos]->get_name().size() > 6)
+        {
+            screen.set_scroll_on();
+        }
+        else
+        {
+            screen.set_scroll_off();
+        }
+    });
+
+    pos = 0;
 }
 
 Setting_menu::~Setting_menu()
@@ -63,8 +89,9 @@ void Setting_menu::draw()
         kids[pos]->draw();
         return;
     }
-    
-    screen.draw_string(0,0,kids[pos]->get_name(),Config_manager::rt()->get_CRGB("sys.color"));
+
+    screen.clear();
+    screen.draw_string(1, 1, kids[pos]->get_name(), Config_manager::rt()->get_CRGB("sys.color"));
     screen.show();
 }
 
@@ -74,6 +101,15 @@ void Setting_menu::enter()
     key_gointo.on();
     key_moveup.on();
     key_movedown.on();
+
+    if (kids[pos]->get_name().size() > 6)
+    {
+        screen.set_scroll_on();
+    }
+    else
+    {
+        screen.set_scroll_off();
+    }
 }
 
 void Setting_menu::exist()

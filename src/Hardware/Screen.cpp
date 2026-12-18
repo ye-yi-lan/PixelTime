@@ -37,7 +37,8 @@ void Screen::draw(Virtual_screen &screen)
     }
     else
     {
-        std::copy(screen.buf.begin(), screen.buf.end(), leds);
+        size_t copy_count = min(screen.buf.size(), (size_t)SCREEN_NUM);
+        std::copy(screen.buf.begin(), screen.buf.begin() + copy_count, leds);
     }
 }
 

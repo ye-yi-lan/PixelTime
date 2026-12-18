@@ -18,7 +18,7 @@ class Virtual_screen
     void clear();
     void draw_number(int x, int y, int number, CRGB color = 0xffffff, float alpha = 1.0, bool is_small = 1, bool is_thin = 0);
     void draw_letter(int x, int y, char letter, CRGB color = 0xffffff, float alpha = 1.0);
-    void draw_string(int x, int y, const std::string str, CRGB color = 0xffffff, float alpha = 1.0);
+    void draw_string(int x, int y, const std::string& str, CRGB color = 0xffffff, float alpha = 1.0);
     void draw_loading();
     void draw_model(int x, int y, Model *model, CRGB color = 0xffffff, float alpha = 1.0);
     void draw_model(int x, int y, Model_type lx, int id, CRGB color = 0xffffff, float alpha = 1.0);
@@ -26,6 +26,8 @@ class Virtual_screen
     void draw_line(int x1, int x2, int y, CRGB color = 0xffffff, float alpha = 1.0);
     void draw_liney(int x, int y1, int y2, CRGB color = 0xffffff, float alpha = 1.0);
     void show();
+    void set_scroll_on();
+    void set_scroll_off();
 
   protected:
     std::vector<CRGB> buf;

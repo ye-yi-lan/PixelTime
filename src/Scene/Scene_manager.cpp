@@ -1,6 +1,7 @@
 #include "Scene\Scene_manager.h"
 #include "Scene\Scene_clock.h"
 #include "Scene\Scene_menu.h"
+#include "Scene\Scene_setting.h"
 #include <Arduino.h>
 
 Scene *menu;
@@ -32,7 +33,7 @@ Scene_manager::Scene_manager()
     timer = menu;
     weather = menu;
     game = menu;
-    setting = menu;
+    setting = new Scene_setting;
     debug = menu;
 
     now = menu;
