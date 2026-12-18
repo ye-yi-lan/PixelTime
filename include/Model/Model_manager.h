@@ -11,7 +11,8 @@ enum class Model_type
     numbers_b_thin,
     letters,
     icons,
-    others
+    others,
+    interpunctions
 };
 
 class Model_manager
@@ -678,6 +679,189 @@ class Model_manager
             others[id].set(
                 7, {0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0});
         }
+        // interpunctions
+        {
+            // ,
+            {
+                id = 0;
+                interpunctions[id].init(2, 7);
+                interpunctions[id].set(0, {0, 0});
+                interpunctions[id].set(1, {0, 0});
+                interpunctions[id].set(2, {0, 0});
+                interpunctions[id].set(3, {0, 0});
+                interpunctions[id].set(4, {0, 0});
+                interpunctions[id].set(5, {0, 1});
+                interpunctions[id].set(6, {1, 0});
+            }
+            // .
+            {
+                id = 1;
+                interpunctions[id].init(2, 7);
+                interpunctions[id].set(0, {0, 0});
+                interpunctions[id].set(1, {0, 0});
+                interpunctions[id].set(2, {0, 0});
+                interpunctions[id].set(3, {0, 0});
+                interpunctions[id].set(4, {0, 0});
+                interpunctions[id].set(5, {0, 1});
+                interpunctions[id].set(6, {0, 1});
+            }
+            // ?
+            {
+                id = 2;
+                interpunctions[id].init(2, 7);
+                interpunctions[id].set(0, {1, 0});
+                interpunctions[id].set(1, {0, 1});
+                interpunctions[id].set(2, {0, 1});
+                interpunctions[id].set(3, {1, 0});
+                interpunctions[id].set(4, {1, 0});
+                interpunctions[id].set(5, {0, 0});
+                interpunctions[id].set(6, {1, 0});
+            }
+            // !
+            {
+                id = 3;
+                interpunctions[id].init(2, 7);
+                interpunctions[id].set(0, {0, 1});
+                interpunctions[id].set(1, {0, 1});
+                interpunctions[id].set(2, {0, 1});
+                interpunctions[id].set(3, {0, 1});
+                interpunctions[id].set(4, {0, 1});
+                interpunctions[id].set(5, {0, 0});
+                interpunctions[id].set(6, {0, 1});
+            }
+            // _
+            {
+                id = 4;
+                interpunctions[id].init(2, 7);
+                interpunctions[id].set(0, {0, 0});
+                interpunctions[id].set(1, {0, 0});
+                interpunctions[id].set(2, {0, 0});
+                interpunctions[id].set(3, {0, 0});
+                interpunctions[id].set(4, {0, 0});
+                interpunctions[id].set(5, {0, 0});
+                interpunctions[id].set(6, {1, 1});
+            }
+            // (
+            {
+                id = 5;
+                interpunctions[id].init(2, 7);
+                interpunctions[id].set(0, {0, 0});
+                interpunctions[id].set(1, {0, 1});
+                interpunctions[id].set(2, {1, 0});
+                interpunctions[id].set(3, {1, 0});
+                interpunctions[id].set(4, {1, 0});
+                interpunctions[id].set(5, {0, 1});
+                interpunctions[id].set(6, {0, 0});
+            }
+            // )
+            {
+                id = 6;
+                interpunctions[id].init(2, 7);
+                interpunctions[id].set(0, {0, 0});
+                interpunctions[id].set(1, {1, 0});
+                interpunctions[id].set(2, {0, 1});
+                interpunctions[id].set(3, {0, 1});
+                interpunctions[id].set(4, {0, 1});
+                interpunctions[id].set(5, {1, 0});
+                interpunctions[id].set(6, {0, 0});
+            }
+            // [
+            {
+                id = 7;
+                interpunctions[id].init(2, 7);
+                interpunctions[id].set(0, {0, 0});
+                interpunctions[id].set(1, {1, 1});
+                interpunctions[id].set(2, {1, 0});
+                interpunctions[id].set(3, {1, 0});
+                interpunctions[id].set(4, {1, 0});
+                interpunctions[id].set(5, {1, 1});
+                interpunctions[id].set(6, {0, 0});
+            }
+            // ]
+            {
+                id = 8;
+                interpunctions[id].init(2, 7);
+                interpunctions[id].set(0, {0, 0});
+                interpunctions[id].set(1, {1, 1});
+                interpunctions[id].set(2, {0, 1});
+                interpunctions[id].set(3, {0, 1});
+                interpunctions[id].set(4, {0, 1});
+                interpunctions[id].set(5, {1, 1});
+                interpunctions[id].set(6, {0, 0});
+            }
+            // +
+            {
+                id = 9;
+                interpunctions[id].init(3, 7);
+                interpunctions[id].set(0, {0, 0, 0});
+                interpunctions[id].set(1, {0, 0, 0});
+                interpunctions[id].set(2, {0, 1, 0});
+                interpunctions[id].set(3, {1, 1, 1});
+                interpunctions[id].set(4, {0, 1, 0});
+                interpunctions[id].set(5, {0, 0, 0});
+                interpunctions[id].set(6, {0, 0, 0});
+            }
+            // -
+            {
+                id = 10;
+                interpunctions[id].init(3, 7);
+                interpunctions[id].set(0, {0, 0, 0});
+                interpunctions[id].set(1, {0, 0, 0});
+                interpunctions[id].set(2, {0, 0, 0});
+                interpunctions[id].set(3, {1, 1, 1});
+                interpunctions[id].set(4, {0, 0, 0});
+                interpunctions[id].set(5, {0, 0, 0});
+                interpunctions[id].set(6, {0, 0, 0});
+            }
+            // *
+            {
+                id = 11;
+                interpunctions[id].init(3, 7);
+                interpunctions[id].set(0, {0, 0, 0});
+                interpunctions[id].set(1, {0, 0, 0});
+                interpunctions[id].set(2, {1, 0, 1});
+                interpunctions[id].set(3, {0, 1, 0});
+                interpunctions[id].set(4, {1, 0, 1});
+                interpunctions[id].set(5, {0, 0, 0});
+                interpunctions[id].set(6, {0, 0, 0});
+            }
+            // /
+            {
+                id = 12;
+                interpunctions[id].init(3, 7);
+                interpunctions[id].set(0, {0, 0, 1});
+                interpunctions[id].set(1, {0, 0, 1});
+                interpunctions[id].set(2, {0, 1, 0});
+                interpunctions[id].set(3, {0, 1, 0});
+                interpunctions[id].set(4, {0, 1, 0});
+                interpunctions[id].set(5, {1, 0, 0});
+                interpunctions[id].set(6, {1, 0, 0});
+            }
+            // =
+            {
+                id = 13;
+                interpunctions[id].init(3, 7);
+                interpunctions[id].set(0, {0, 0, 0});
+                interpunctions[id].set(1, {0, 0, 0});
+                interpunctions[id].set(2, {1, 1, 1});
+                interpunctions[id].set(3, {0, 0, 0});
+                interpunctions[id].set(4, {1, 1, 1});
+                interpunctions[id].set(5, {0, 0, 0});
+                interpunctions[id].set(6, {0, 0, 0});
+            }
+            //  
+            {
+                id = 14;
+                interpunctions[id].init(3, 7);
+                interpunctions[id].set(0, {0, 0, 0});
+                interpunctions[id].set(1, {0, 0, 0});
+                interpunctions[id].set(2, {0, 0, 0});
+                interpunctions[id].set(3, {0, 0, 0});
+                interpunctions[id].set(4, {0, 0, 0});
+                interpunctions[id].set(5, {0, 0, 0});
+                interpunctions[id].set(6, {0, 0, 0});
+            }
+        }
     }
     Model *get_model(Model_type lx, int id)
     {
@@ -700,6 +884,9 @@ class Model_manager
             break;
         case Model_type::icons:
             return &icons[id];
+            break;
+        case Model_type::interpunctions:
+            return &interpunctions[id];
             break;
         }
         return nullptr;
@@ -739,6 +926,42 @@ class Model_manager
             }
         }
     }
+    Model *get_interpunction(char c)
+    {
+        switch (c)
+        {
+        case ',':
+            return get_model(Model_type::interpunctions, 0);
+        case '.':
+            return get_model(Model_type::interpunctions, 1);
+        case '?':
+            return get_model(Model_type::interpunctions, 2);
+        case '!':
+            return get_model(Model_type::interpunctions, 3);
+        case '_':
+            return get_model(Model_type::interpunctions, 4);
+        case '(':
+            return get_model(Model_type::interpunctions, 5);
+        case ')':
+            return get_model(Model_type::interpunctions, 6);
+        case '[':
+            return get_model(Model_type::interpunctions, 7);
+        case ']':
+            return get_model(Model_type::interpunctions, 8);
+        case '+':
+            return get_model(Model_type::interpunctions, 9);
+        case '-':
+            return get_model(Model_type::interpunctions, 10);
+        case '*':
+            return get_model(Model_type::interpunctions, 11);
+        case '/':
+            return get_model(Model_type::interpunctions, 12);
+        case '=':
+            return get_model(Model_type::interpunctions, 13);
+        case ' ':
+            return get_model(Model_type::interpunctions, 14);
+        }
+    }
 
   private:
     Model numbers_s[10];
@@ -747,6 +970,7 @@ class Model_manager
     Model letters[26];
     Model icons[8];
     Model others[1];
+    Model interpunctions[15];
 };
 
 #endif
