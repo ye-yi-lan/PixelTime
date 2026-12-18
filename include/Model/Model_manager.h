@@ -961,6 +961,7 @@ class Model_manager
         case ' ':
             return get_model(Model_type::interpunctions, 14);
         }
+        return nullptr;
     }
 
   private:

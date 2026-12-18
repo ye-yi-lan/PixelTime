@@ -175,12 +175,25 @@ void Virtual_screen::draw_string(int x, int y, const std::string &str, CRGB colo
     int nx = x;
     for (size_t i = 0; i < str.size(); i++)
     {
-        if (!((str[i] >= 'A' && str[i] <= 'Z') || (str[i] >= 'a' && str[i] <= 'z')))
+        Model *l = nullptr;
+        if ((str[i] >= 'A' && str[i] <= 'Z') || (str[i] >= 'a' && str[i] <= 'z'))
+        {
+            l = model_manager.get_letter(str[i]);
+        }
+        else if (str[i] >= '0' && str[i] <= '9')
+        {
+            l = model_manager.get_number(str[i] - '0', false);
+        }
+        else
+        {
+            l = model_manager.get_interpunction(str[i]);
+        }
+        
+        if (l == nullptr)
         {
             nx += 4;
             continue;
         }
-        Model *l = model_manager.get_letter(str[i]);
         draw_model(nx, y, l, color, alpha);
         nx += l->width + 1;
     }
@@ -263,7 +276,8 @@ void Virtual_screen::show()
     hardware_screen->show();
 }
 
-void Virtual_screen::set_scroll_on(){
+void Virtual_screen::set_scroll_on()
+{
     if (x > SCREEN_WIDTH)
     {
         need_scroll = 1;
@@ -274,7 +288,8 @@ void Virtual_screen::set_scroll_on(){
         need_scroll = 0;
     }
 }
-void Virtual_screen::set_scroll_off(){
+void Virtual_screen::set_scroll_off()
+{
     need_scroll = 0;
     last_scroll_x = 0;
 }
