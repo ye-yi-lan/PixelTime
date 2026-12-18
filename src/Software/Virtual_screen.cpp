@@ -170,6 +170,12 @@ void Virtual_screen::draw_letter(int x, int y, char letter, CRGB color, float al
     draw_model(x, y, l, color, alpha);
 }
 
+void Virtual_screen::draw_interpunction(int x, int y, char interpunction, CRGB color, float alpha)
+{
+    Model *l = model_manager.get_interpunction(interpunction);
+    draw_model(x, y, l, color, alpha);
+}
+
 void Virtual_screen::draw_string(int x, int y, const std::string &str, CRGB color, float alpha)
 {
     int nx = x;
@@ -188,7 +194,7 @@ void Virtual_screen::draw_string(int x, int y, const std::string &str, CRGB colo
         {
             l = model_manager.get_interpunction(str[i]);
         }
-        
+
         if (l == nullptr)
         {
             nx += 4;

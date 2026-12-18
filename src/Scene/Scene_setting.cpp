@@ -18,15 +18,15 @@ Scene_setting::Scene_setting()
         // sys
         {
             new_menu = new Setting_menu;
-            new_menu->set_path(last_node, new_menu->set_name("sys"));
+            new_menu->set_path(last_node, new_menu->set_name("system"));
             last_node->link_kid(new_menu);
-            last_node=new_menu;
+            last_node = new_menu;
 
-            new_node = new Setting_data;
+            new_node = new Setting_data(0xffffff, 0x000000, true);
             new_node->set_path(last_node, new_node->set_name("color"));
             last_node->link_kid(new_node);
 
-            new_node = new Setting_data;
+            new_node = new Setting_data(100, 0);
             new_node->set_path(last_node, new_node->set_name("brightness"));
             last_node->link_kid(new_node);
         }
@@ -82,7 +82,8 @@ void Scene_setting::update()
     // Serial.printf("=====scene:setting=====\n----update----\n");
 #endif
     root.update();
-    if(root.get_go_back()){
+    if (root.get_go_back())
+    {
         Scene_manager::rt()->changer(Scene_type::menu);
     }
 }

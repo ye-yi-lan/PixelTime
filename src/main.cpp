@@ -63,7 +63,8 @@ void setup()
     test.draw_letter(51, 0, 'D', 0xed4d6e);
 
     {
-        Config_manager::rt()->register_default("sys.color", 0xc9dd22);
+        Config_manager::rt()->register_default("system.color", 0xc9dd22);
+        Config_manager::rt()->register_default("system.brightness", 50);
     }
 
     delay(5000);

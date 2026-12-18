@@ -84,14 +84,15 @@ void Setting_menu::update()
 
 void Setting_menu::draw()
 {
-    if (is_in_kids)
+    if (is_in_kids && (!run_kids_enter))
     {
         kids[pos]->draw();
         return;
     }
 
     screen.clear();
-    screen.draw_string(1, 1, kids[pos]->get_name(), Config_manager::rt()->get_CRGB("sys.color"));
+    screen.draw_string(1, 1, kids[pos]->get_name(), Config_manager::rt()->get_CRGB("system.color"),
+                       Config_manager::rt()->get_int("system.brightness") / 100.0);
     screen.show();
 }
 
