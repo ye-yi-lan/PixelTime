@@ -26,6 +26,9 @@ class Setting_node
         go_back = false;
         return t;
     }
+    std::string get_name(){
+      return name;
+    }
 
   protected:
     std::string name;

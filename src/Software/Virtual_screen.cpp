@@ -170,6 +170,16 @@ void Virtual_screen::draw_letter(int x, int y, char letter, CRGB color, float al
     draw_model(x, y, l, color, alpha);
 }
 
+void Virtual_screen::draw_string(int x, int y, const std::string str, CRGB color, float alpha)
+{
+    int nx=x;
+    for(size_t i=0;i<str.size();i++){
+        Model *l = model_manager.get_letter(str[i]);
+        draw_model(nx, y, l, color, alpha);
+        nx+=l->width+1;
+    }
+}
+
 void Virtual_screen::draw_loading()
 {
     draw_model(0, 0, Model_type::others, 0, 0x00ffc8, App_theme::brightness / 2.0);

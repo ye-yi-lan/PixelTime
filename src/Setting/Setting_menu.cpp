@@ -63,8 +63,9 @@ void Setting_menu::draw()
         kids[pos]->draw();
         return;
     }
-    //...
-    // Config_manager::rt()->get("")
+    
+    screen.draw_string(0,0,kids[pos]->get_name(),Config_manager::rt()->get_CRGB("sys.color"));
+    screen.show();
 }
 
 void Setting_menu::enter()

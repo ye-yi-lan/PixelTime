@@ -1,6 +1,7 @@
 #include "Hardware\Screen.h"
 #include "Model\Model_manager.h"
 #include "Scene\Scene_manager.h"
+#include "Setting\Config_manager.h"
 #include "Software\Virtual_key.h"
 #include "Software\Virtual_screen.h"
 #include "config.h"
@@ -60,6 +61,10 @@ void setup()
     test.draw_letter(41, 0, 'R', 0xd44a88);
     test.draw_letter(46, 0, 'L', 0xe64879);
     test.draw_letter(51, 0, 'D', 0xed4d6e);
+
+    {
+        Config_manager::rt()->register_default("sys.color", 0xc9dd22);
+    }
 
     delay(5000);
 }
