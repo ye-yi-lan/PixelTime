@@ -10,13 +10,7 @@ class Screen
 {
   public:
     void input();
-    void clear();
-    void draw(Virtual_screen &screen);
     void show();
-    void update(int interval);
-
-  private:
-    unsigned long timer;
 };
 
 #endif

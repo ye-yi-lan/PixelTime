@@ -8,14 +8,14 @@ void Screen::input()
     FastLED.addLeds<WS2812B, SCREEN_PIN, GRB>(leds, SCREEN_NUM).setCorrection(TypicalLEDStrip);
     FastLED.setDither(BINARY_DITHER);
     // FastLED.setBrightness(128);
-    timer = 0;
 }
 
-void Screen::clear()
+void Screen::show()
 {
-    fill_solid(leds, SCREEN_NUM, 0x000000);
+    FastLED.show();
 }
 
+/*
 void Screen::draw(Virtual_screen &screen)
 {
     if (screen.need_scroll)
@@ -41,13 +41,4 @@ void Screen::draw(Virtual_screen &screen)
         std::copy(screen.buf.begin(), screen.buf.begin() + copy_count, leds);
     }
 }
-
-void Screen::show()
-{
-    FastLED.show();
-}
-
-void Screen::update(int interval)
-{
-    timer += interval;
-}
+*/
