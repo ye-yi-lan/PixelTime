@@ -501,7 +501,7 @@ class Model_manager
             // V
             {
                 id = 21;
-                letters[id].init(4, 7);
+                letters[id].init(5, 7);
                 letters[id].set(0, {1, 0, 0, 0, 1});
                 letters[id].set(1, {1, 0, 0, 0, 1});
                 letters[id].set(2, {1, 0, 0, 0, 1});
