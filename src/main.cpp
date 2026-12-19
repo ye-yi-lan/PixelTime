@@ -30,37 +30,19 @@ void setup()
 
 #ifdef DEBUG
     Serial.begin(115200);
+#endif
     if (!rtc.begin())
     {
+#ifdef DEBUG
         Serial.println("rtc.begin() fail");
+#endif
     }
     if (rtc.lostPower())
     {
+#ifdef DEBUG
         Serial.println("==== DS3231 DETECT POWER LOSS! ====");
-    }
-    // rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
 #endif
-
-    pinMode(LED_PIN, OUTPUT);
-    for (int i = 0; i < 4; i++)
-        hardware_keys[i].init(i);
-    screen.input();
-    Scene_manager::rt()->init();
-
-    //---
-    loading.draw_loading();
-    loading.show();
-    // screen.show();
-    test.draw_letter(0, 0, 'H', 0x3f5df9);
-    test.draw_letter(5, 0, 'E', 0x505bed);
-    test.draw_letter(10, 0, 'L', 0x6359df);
-    test.draw_letter(15, 0, 'L', 0x7c56cd);
-    test.draw_letter(20, 0, 'O', 0x9452b9);
-    test.draw_letter(29, 0, 'W', 0xaa50a8);
-    test.draw_letter(35, 0, 'O', 0xc14d96);
-    test.draw_letter(41, 0, 'R', 0xd44a88);
-    test.draw_letter(46, 0, 'L', 0xe64879);
-    test.draw_letter(51, 0, 'D', 0xed4d6e);
+    }
 
     {
         Config_manager::rt()->register_default("system.screen_off", 60);
@@ -85,7 +67,30 @@ void setup()
         Config_manager::rt()->register_default("count_down.line", 1);
     }
 
-    delay(5000);
+    pinMode(LED_PIN, OUTPUT);
+    for (int i = 0; i < 4; i++)
+        hardware_keys[i].init(i);
+    screen.input();
+    Scene_manager::rt()->init();
+
+    //---
+    {
+        loading.draw_loading();
+        loading.show();
+        // screen.show();
+        test.draw_letter(0, 0, 'H', 0x3f5df9);
+        test.draw_letter(5, 0, 'E', 0x505bed);
+        test.draw_letter(10, 0, 'L', 0x6359df);
+        test.draw_letter(15, 0, 'L', 0x7c56cd);
+        test.draw_letter(20, 0, 'O', 0x9452b9);
+        test.draw_letter(29, 0, 'W', 0xaa50a8);
+        test.draw_letter(35, 0, 'O', 0xc14d96);
+        test.draw_letter(41, 0, 'R', 0xd44a88);
+        test.draw_letter(46, 0, 'L', 0xe64879);
+        test.draw_letter(51, 0, 'D', 0xed4d6e);
+    }
+
+    delay(1000);
 }
 
 void loop()
