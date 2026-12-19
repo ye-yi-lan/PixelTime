@@ -16,6 +16,7 @@ class Hardware_key
     void update();
     void debug();
     Key_event get_message();
+    Key_event get_message_and_clear();
 
   private:
     const int LONG_PRESS_MS = 1000;

@@ -109,3 +109,11 @@ Key_event Hardware_key::get_message()
     }
     return Key_event::none;
 }
+
+Key_event Hardware_key::get_message_and_clear()
+{
+    Key_event rt = get_message();
+    eve_click = 0;
+    eve_hold = 0;
+    return rt;
+}
