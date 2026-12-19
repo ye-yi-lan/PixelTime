@@ -23,7 +23,7 @@ Setting_menu::Setting_menu()
     key_moveup.off();
     key_moveup.set_key(&hardware_keys[1]);
     key_moveup.set_click_function([&]() {
-        pos = (pos + 1) % kids.size();
+        pos = (pos + kids.size() - 1) % kids.size();
         if (kids[pos]->get_name().size() > 6)
         {
             screen.set_scroll_on();
@@ -37,7 +37,7 @@ Setting_menu::Setting_menu()
     key_movedown.off();
     key_movedown.set_key(&hardware_keys[2]);
     key_movedown.set_click_function([&]() {
-        pos = (pos + kids.size() - 1) % kids.size();
+        pos = (pos + kids.size() + 1) % kids.size();
         if (kids[pos]->get_name().size() > 6)
         {
             screen.set_scroll_on();
@@ -91,7 +91,7 @@ void Setting_menu::draw()
     }
 
     screen.clear();
-    screen.draw_string(1, 1, kids[pos]->get_name(), Config_manager::rt()->get_CRGB("system.color"),
+    screen.draw_string(0, 1, kids[pos]->get_name(), Config_manager::rt()->get_CRGB("system.color"),
                        Config_manager::rt()->get_int("system.brightness") / 100.0);
     screen.show();
 }

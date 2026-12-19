@@ -63,8 +63,26 @@ void setup()
     test.draw_letter(51, 0, 'D', 0xed4d6e);
 
     {
-        Config_manager::rt()->register_default("system.color", 0xc9dd22);
+        Config_manager::rt()->register_default("system.screen_off", 60);
+        Config_manager::rt()->register_default("system.color", 0xffffff);
         Config_manager::rt()->register_default("system.brightness", 50);
+        // Config_manager::rt()->register_default("system.power_limit", 20);
+        Config_manager::rt()->register_default("clock.size", 1);
+        Config_manager::rt()->register_default("clock.color", 0x000000);
+        Config_manager::rt()->register_default("clock.brightness", 100);
+        Config_manager::rt()->register_default("clock.format", 1);
+        Config_manager::rt()->register_default("clock.hour24", 1);
+        Config_manager::rt()->register_default("clock.line", 1);
+        Config_manager::rt()->register_default("calendar.size", 1);
+        Config_manager::rt()->register_default("calendar.color", 0x000000);
+        Config_manager::rt()->register_default("calendar.brightness", 100);
+        Config_manager::rt()->register_default("calendar.format", 1);
+        Config_manager::rt()->register_default("calendar.line", 1);
+        // Config_manager::rt()->register_default("weather.icon_style", 1);
+        Config_manager::rt()->register_default("count_down.bg_color", 0x000000);
+        Config_manager::rt()->register_default("count_down.fg_color", 0xff0000);
+        Config_manager::rt()->register_default("count_down.size", 1);
+        Config_manager::rt()->register_default("count_down.line", 1);
     }
 
     delay(5000);

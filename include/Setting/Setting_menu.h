@@ -26,7 +26,7 @@ class Setting_menu : public Setting_node
     Virtual_key key_gointo;
     Virtual_key key_moveup;
     Virtual_key key_movedown;
-    Virtual_screen screen{64};
+    Virtual_screen screen{56};
 };
 
 #endif
