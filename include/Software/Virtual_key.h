@@ -29,7 +29,7 @@ class Virtual_key
             return;
         if (!key)
             return;
-        switch (key->get_message())
+        switch (key->get_message_and_clear())
         {
         case Key_event::none:
             if (none)
