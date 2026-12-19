@@ -1,6 +1,7 @@
 #include "Scene\Scene_clock.h"
 #include "RTClib.h"
 #include "Scene\Scene_manager.h"
+#include "Setting\Config_manager.h"
 #include "tools.h"
 #include <Arduino.h>
 #include <Wire.h>
@@ -77,6 +78,20 @@ void Scene_clock::enter()
     key_back1.on();
     key_back2.on();
     key_back3.on();
+
+    show_second = Config_manager::rt()->get_int("clock.format") == 2 ? true : false;
+    show_24h = Config_manager::rt()->get_int("clock.hour24") == 1 ? true : false;
+    show_smallsize = Config_manager::rt()->get_int("clock.size") == 1 ? true : false;
+    show_smallsize = Config_manager::rt()->get_int("clock.size") == 1 ? true : false;
+    brightness_usr = std::min(Config_manager::rt()->get_int("system.brightness") / 100.0 *
+                                  Config_manager::rt()->get_int("clock.brightness") / 100.0,
+                              1.0);
+    line = Config_manager::rt()->get_int("clock.line") == 1 ? true : false;
+    auto_color = Config_manager::rt()->get_int("clock.auto_color") == 1 ? true : false;
+    if (color_buf == 0x000000)
+    {
+        color_buf = Config_manager::rt()->get_CRGB("system.color");
+    }
 }
 
 void Scene_clock::update()
@@ -113,23 +128,8 @@ void Scene_clock::update()
     {
         brightness_buf = brightness_usr;
     }
-
-    if (color_buf == 0x000000)
-    {
-        color = App_theme::color;
-    }
-    else
-    {
-        color = color_buf;
-    }
-    if (brightness_buf == 0)
-    {
-        brightness = App_theme::brightness;
-    }
-    else
-    {
-        brightness = brightness_buf;
-    }
+    brightness = brightness_buf;
+    color = color_buf;
 }
 
 void Scene_clock::draw()

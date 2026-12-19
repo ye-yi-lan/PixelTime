@@ -1,4 +1,5 @@
 #include "Software\Virtual_screen.h"
+#include "Setting\Config_manager.h"
 #include "tools.h"
 
 extern Model_manager model_manager;
@@ -207,7 +208,8 @@ void Virtual_screen::draw_string(int x, int y, const std::string &str, CRGB colo
 
 void Virtual_screen::draw_loading()
 {
-    draw_model(0, 0, Model_type::others, 0, 0x00ffc8, App_theme::brightness / 2.0);
+    draw_model(0, 0, Model_type::others, 0, Config_manager::rt()->get_CRGB("system.color"),
+               Config_manager::rt()->get_int("system.brightness") / 100.0);
 }
 
 void Virtual_screen::draw_model(int x, int y, Model *model, CRGB color, float alpha)

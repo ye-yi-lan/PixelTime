@@ -1,5 +1,6 @@
 #include "Scene\Scene_menu.h"
 #include "Scene\Scene_manager.h"
+#include "Setting\Config_manager.h"
 #include <Arduino.h>
 
 extern Hardware_key hardware_keys[4];
@@ -73,10 +74,14 @@ void Scene_menu::draw()
         pr = 7;
     if (pr > 7)
         pr = 0;
-    v_screen.draw_model(X[0], 0, Model_type::icons, pl, App_theme::color, App_theme::brightness / 3.0);
-    v_screen.draw_model(X[1], 0, Model_type::icons, p, App_theme::color, min(App_theme::brightness * 2.0, 1.0));
-    v_screen.draw_model(X[2], 0, Model_type::icons, pr, App_theme::color, App_theme::brightness / 3.0);
-    v_screen.draw_line(12, 20, 7, App_theme::color, App_theme::brightness / 4.0);
+    v_screen.draw_model(X[0], 0, Model_type::icons, pl, Config_manager::rt()->get_CRGB("system.color"),
+                        Config_manager::rt()->get_int("system.brightness") / 100.0 * 0.75);
+    v_screen.draw_model(X[1], 0, Model_type::icons, p, Config_manager::rt()->get_CRGB("system.color"),
+                        std::min(Config_manager::rt()->get_int("system.brightness") / 100.0 * 1.5, 1.0));
+    v_screen.draw_model(X[2], 0, Model_type::icons, pr, Config_manager::rt()->get_CRGB("system.color"),
+                        Config_manager::rt()->get_int("system.brightness") / 100.0 * 0.75);
+    v_screen.draw_line(12, 20, 7, Config_manager::rt()->get_CRGB("system.color"),
+                       Config_manager::rt()->get_int("system.brightness") / 100.0 * 0.5);
     v_screen.show();
 }
 

@@ -50,6 +50,7 @@ void setup()
         Config_manager::rt()->register_default("system.brightness", 50);
         // Config_manager::rt()->register_default("system.power_limit", 20);
         Config_manager::rt()->register_default("clock.size", 1);
+        Config_manager::rt()->register_default("clock.auto_color", 0x000000);
         Config_manager::rt()->register_default("clock.color", 0x000000);
         Config_manager::rt()->register_default("clock.brightness", 100);
         Config_manager::rt()->register_default("clock.format", 1);

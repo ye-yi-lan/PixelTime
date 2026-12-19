@@ -21,10 +21,4 @@
 #define MAX_BRIGHTNESS 128
 #define MIN_BRIGHTNESS 1
 
-namespace App_theme
-{
-inline int color = 0xc9dd22;
-inline float brightness = 0.5;
-} // namespace App_theme
-
 #endif

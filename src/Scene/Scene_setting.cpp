@@ -62,6 +62,10 @@ Scene_setting::Scene_setting()
             new_node->set_path(last_node, new_node->set_name("size"));
             last_node->link_kid(new_node);
 
+            new_node = new Setting_data(1, 0);
+            new_node->set_path(last_node, new_node->set_name("auto_color"));
+            last_node->link_kid(new_node);
+
             new_node = new Setting_data(0xffffff, 0x000000, true);
             new_node->set_path(last_node, new_node->set_name("color"));
             last_node->link_kid(new_node);
