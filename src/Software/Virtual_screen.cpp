@@ -280,8 +280,6 @@ int Virtual_screen::XY(int x, int y)
 
 void Virtual_screen::show()
 {
-    hardware_screen->draw(*this);
-    hardware_screen->show();
 }
 
 void Virtual_screen::set_scroll_on()
