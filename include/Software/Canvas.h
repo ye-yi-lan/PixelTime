@@ -10,10 +10,36 @@
 struct Rectangle
 {
     int x1, x2, y1, y2;
+    int width()
+    {
+        return x2 - x1 + 1;
+    }
+    int high()
+    {
+        return y2 - y1 + 1;
+    }
 };
 struct Point
 {
     int x, y;
+    Point operator+(const Point &p) const
+    {
+        return {x + p.x, y + p.y};
+    }
+    Point operator-(const Point &p) const
+    {
+        return {x - p.x, y - p.y};
+    }
+    void operator+=(const Point &p)
+    {
+        x += p.x;
+        y += p.y;
+    }
+    void operator-=(const Point &p)
+    {
+        x -= p.x;
+        y -= p.y;
+    }
 };
 
 class Canvas
@@ -26,6 +52,12 @@ class Canvas
         up,
         down,
         null
+    };
+
+    struct View // 可视窗口
+    {
+        Point view_pos;   // 当前展示区域的左上角坐标
+        Point screen_pos; // 提交到屏幕的位置
     };
 
     Canvas();
@@ -60,14 +92,17 @@ class Canvas
     void commit(); // 提交到leds
 
   private:
-    Rectangle view_area(); // 计算现在的显示范围
-    bool scroll_is();      // 计算现在是否要滚动（综合判断后得出的当前状态）
+    Rectangle view_area(const View &view);            // 计算现在的显示范围
+    bool scroll_is();                                 // 计算现在是否要滚动（综合判断后得出的当前状态）
+    Point world_to_screen(Point p, const View &view); // 世界坐标转屏幕坐标
+    Point screen_to_world(Point p, const View &view); // 屏幕坐标转世界坐标
+    int screen_to_num(Point p);                       // 屏幕坐标转led编号
+    Point num_to_screen(int n);                       // led编号转屏幕坐标
 
     static CRGB buf[CANVAS_WIDTH][CANVAS_HIGH];
     Rectangle legal_area;              // 合法的绘制区域
     Point view_size;                   // 单次可展示的范围大小
-    Point view_pos;                    // 当前展示区域的左上角坐标
-    Point screen_pos;                  // 提交到屏幕的位置
+    std::vector<View> views;           // 可视窗口([0]为主窗口 可进行设置，其他窗口由滚动逻辑处理)
     bool scroll_allow;                 // 是否允许滚动（初始化时设置）
     bool scroll_switch;                // 是否滚动（开关）
     bool scroll_once;                  // 是否只滚动一次
