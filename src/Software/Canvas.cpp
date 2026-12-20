@@ -157,7 +157,8 @@ void Canvas::draw_icon(int x, int y, Model_type lx, Scene_type id, CRGB color, f
 
 void Canvas::draw_model(int x, int y, Model *model, CRGB color, float brightness)
 {
-    if (model == nullptr){
+    if (model == nullptr)
+    {
 #ifdef DEBUG
         Serial.printf("错误--Canvas::draw_model()::该字模指针为空,函数已返回\n");
 #endif
@@ -173,7 +174,7 @@ void Canvas::draw_model(int x, int y, Model *model, CRGB color, float brightness
                 if (x + j < legal_area.x1 || x + j > legal_area.x2 || y + i < legal_area.y1 || y + i > legal_area.y2)
                 {
 #ifdef DEBUG
-                    Serial.printf("警告--Canvas::draw_model()::画布坐标(%d,%d)不可访问,该像素已被跳过\n",x+j,y+i);
+                    Serial.printf("警告--Canvas::draw_model()::画布坐标(%d,%d)不可访问,该像素已被跳过\n", x + j, y + i);
 #endif
                     continue;
                 }
@@ -287,10 +288,57 @@ void Canvas::update(unsigned long now_time)
         }
         break;
     case SCROLL_DIRECTION::down:
-        // TODO
+        views[0].view_pos.y -= dp;
+        for (size_t i = 1; i < views.size(); i++)
+        {
+            views[i].screen_pos.y += dp;
+        }
+        if (views[0].view_pos.y < legal_area.y1 - scroll_white)
+        {
+            if (scroll_once)
+            {
+                scroll_complete = true;
+                views[0].view_pos.y = legal_area.y1 - scroll_white;
+            }
+            else if (views.size() == 1)
+            {
+                Rectangle main_view = view_area(views[0]);
+                views.push_back(View{{views[0].view_pos.x, legal_area.y2 - view_size.y + 1},
+                                     {views[0].screen_pos.x,
+                                      (views[0].screen_pos.y + view_size.y - main_view.high()) - scroll_white - view_size.y}});
+            }
+        }
+        if (views[0].view_pos.y + view_size.y - 1 < legal_area.y1 - scroll_white && views.size() > 1)
+        {
+            views[0].view_pos.y = views[1].view_pos.y;
+            views.pop_back();
+        }
         break;
     case SCROLL_DIRECTION::up:
-        // TODO
+        views[0].view_pos.y += dp;
+        for (size_t i = 1; i < views.size(); i++)
+        {
+            views[i].screen_pos.y -= dp;
+        }
+        if (views[0].view_pos.y + view_size.y - 1 > legal_area.y2 + scroll_white)
+        {
+            if (scroll_once)
+            {
+                scroll_complete = true;
+                views[0].view_pos.y = legal_area.y2 + scroll_white - view_size.y + 1;
+            }
+            else if (views.size() == 1)
+            {
+                Rectangle main_view = view_area(views[0]);
+                views.push_back(View{{views[0].view_pos.x, legal_area.y1},
+                                     {views[0].screen_pos.x, main_view.high() + scroll_white + views[0].screen_pos.y}});
+            }
+        }
+        if (views[0].view_pos.y > legal_area.y2 + scroll_white && views.size() > 1)
+        {
+            views[0].view_pos.y = views[1].view_pos.y;
+            views.pop_back();
+        }
         break;
 
     default:

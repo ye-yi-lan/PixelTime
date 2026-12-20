@@ -80,10 +80,10 @@ void setup()
         loading.draw_loading();
         loading.show();
         // screen.show();
-        test.set_legal_area(0,56,0,8);
-        test.set_screen_pos(8,1);
-        test.set_scroll(Canvas::SCROLL_DIRECTION::right,100,false,8);
-        test.set_view_size(16,8);
+        test.set_legal_area(0,56,0,7);
+        test.set_screen_pos(0,0);
+        test.set_scroll(Canvas::SCROLL_DIRECTION::left,100,false,4);
+        test.set_view_size(32,7);
         test.draw_letter(0, 0, 'H', 0x3f5df9);
         test.draw_letter(5, 0, 'E', 0x505bed);
         test.draw_letter(10, 0, 'L', 0x6359df);
@@ -97,7 +97,7 @@ void setup()
     }
 
     delay(1000);
-    test.reset_and_scroll_on(millis());
+    // test.reset_and_scroll_on(millis());
 }
 
 void loop()
@@ -135,10 +135,10 @@ void loop()
     now_rtc_time = rtc.now();
     for (int i = 0; i < 4; i++)
         hardware_keys[i].update();
-    // Scene_manager::rt()->update();
-    // Scene_manager::rt()->draw();
-    test.update(millis());
-    test.commit();
+    Scene_manager::rt()->update();
+    Scene_manager::rt()->draw();
+    // test.update(millis());
+    // test.commit();
 
     screen.show();
     /*
