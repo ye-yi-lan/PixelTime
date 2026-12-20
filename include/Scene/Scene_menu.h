@@ -3,7 +3,7 @@
 
 #include "Scene\Scene.h"
 #include "Software\Virtual_key.h"
-#include "Software\Virtual_screen.h"
+#include "Software\Canvas.h"
 
 class Scene_menu : public Scene
 {
@@ -17,7 +17,7 @@ class Scene_menu : public Scene
 
   private:
     int pos = 0;
-    Virtual_screen v_screen;
+    Canvas v_screen;
     Virtual_key key_left;
     Virtual_key key_right;
     Virtual_key key_enter;

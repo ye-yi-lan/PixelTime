@@ -6,6 +6,8 @@ extern Hardware_key hardware_keys[4];
 
 Setting_data::Setting_data(int limit_max, int limit_min, bool use_0x)
 {
+    screen.set_legal_area(0,32,0,8);
+
     val_max = limit_max;
     val_min = limit_min;
     is_0x = use_0x;
@@ -104,10 +106,10 @@ void Setting_data::draw()
                 if (now_pos == i)
                 {
                     if (val[i] == 10)
-                        screen.draw_line(x - 5, x - 1, 7, Config_manager::rt()->get_CRGB("system.color"),
+                        screen.draw_linex(x - 5, x - 1, 7, Config_manager::rt()->get_CRGB("system.color"),
                                          Config_manager::rt()->get_int("system.brightness") / 70.0);
                     else
-                        screen.draw_line(x - 4, x - 1, 7, Config_manager::rt()->get_CRGB("system.color"),
+                        screen.draw_linex(x - 4, x - 1, 7, Config_manager::rt()->get_CRGB("system.color"),
                                          Config_manager::rt()->get_int("system.brightness") / 70.0);
                 }
             }
@@ -118,7 +120,7 @@ void Setting_data::draw()
                 x += 3;
                 if (now_pos == i)
                 {
-                    screen.draw_line(x - 3, x - 1, 7, Config_manager::rt()->get_CRGB("system.color"),
+                    screen.draw_linex(x - 3, x - 1, 7, Config_manager::rt()->get_CRGB("system.color"),
                                      Config_manager::rt()->get_int("system.brightness") / 70.0);
                 }
             }
@@ -151,7 +153,7 @@ void Setting_data::draw()
         screen.draw_interpunction(26, 1, '!', Config_manager::rt()->get_CRGB("system.color"),
                                   Config_manager::rt()->get_int("system.brightness") / 100.0);
     }
-    screen.show();
+    screen.commit();
 }
 
 void Setting_data::enter()

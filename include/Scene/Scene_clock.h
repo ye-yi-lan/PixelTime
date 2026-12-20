@@ -3,7 +3,7 @@
 
 #include "Scene.h"
 #include "Software\Virtual_key.h"
-#include "Software\Virtual_screen.h"
+#include "Software\Canvas.h"
 
 class Scene_clock : public Scene
 {
@@ -31,7 +31,7 @@ class Scene_clock : public Scene
     int show_mode = 0;
     CRGB color = 0x000000;
     CRGB color_buf;
-    Virtual_screen screen;
+    Canvas screen;
     Virtual_key key_close;
     Virtual_key key_back1, key_back2, key_back3;
 

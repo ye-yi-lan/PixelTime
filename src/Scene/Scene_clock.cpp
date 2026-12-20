@@ -60,6 +60,8 @@ Scene_clock::Scene_clock()
 
     key_back3.set_click_function([&]() { Scene_manager::rt()->changer(Scene_type::menu); });
     key_back3.off();
+
+    screen.set_legal_area(0,32,0,8);
 }
 
 void Scene_clock::init()
@@ -153,10 +155,10 @@ void Scene_clock::draw()
         screen.draw_number(26, 2, second % 10, color, brightness);
         if (second % 2)
         {
-            screen.draw_line(10, 10, 3, color, brightness);
-            screen.draw_line(10, 10, 5, color, brightness);
-            screen.draw_line(20, 20, 3, color, brightness);
-            screen.draw_line(20, 20, 5, color, brightness);
+            screen.draw_linex(10, 10, 3, color, brightness);
+            screen.draw_linex(10, 10, 5, color, brightness);
+            screen.draw_linex(20, 20, 3, color, brightness);
+            screen.draw_linex(20, 20, 5, color, brightness);
         }
     }
     else if (show_second == 1 && show_24h == 0 && show_smallsize == 1)
@@ -169,10 +171,10 @@ void Scene_clock::draw()
         screen.draw_number(26, 2, second % 10, color, brightness);
         if (second % 2)
         {
-            screen.draw_line(10, 10, 3, color, brightness);
-            screen.draw_line(10, 10, 5, color, brightness);
-            screen.draw_line(20, 20, 3, color, brightness);
-            screen.draw_line(20, 20, 5, color, brightness);
+            screen.draw_linex(10, 10, 3, color, brightness);
+            screen.draw_linex(10, 10, 5, color, brightness);
+            screen.draw_linex(20, 20, 3, color, brightness);
+            screen.draw_linex(20, 20, 5, color, brightness);
         }
     }
     else if (show_second == 0 && show_24h == 1 && show_smallsize == 1)
@@ -183,8 +185,8 @@ void Scene_clock::draw()
         screen.draw_number(21, 2, min % 10, color, brightness);
         if (second % 2)
         {
-            screen.draw_line(15, 15, 3, color, brightness);
-            screen.draw_line(15, 15, 5, color, brightness);
+            screen.draw_linex(15, 15, 3, color, brightness);
+            screen.draw_linex(15, 15, 5, color, brightness);
         }
     }
     else if (show_second == 0 && show_24h == 0 && show_smallsize == 1)
@@ -195,8 +197,8 @@ void Scene_clock::draw()
         screen.draw_number(21, 2, min % 10, color, brightness);
         if (second % 2)
         {
-            screen.draw_line(15, 15, 3, color, brightness);
-            screen.draw_line(15, 15, 5, color, brightness);
+            screen.draw_linex(15, 15, 3, color, brightness);
+            screen.draw_linex(15, 15, 5, color, brightness);
         }
     }
     else if (show_second == 0 && show_24h == 1 && show_smallsize == 0)
@@ -207,8 +209,8 @@ void Scene_clock::draw()
         screen.draw_number(22, 1, min % 10, color, brightness, 0);
         if (second % 2)
         {
-            screen.draw_line(15, 15, 3, color, brightness);
-            screen.draw_line(15, 15, 5, color, brightness);
+            screen.draw_linex(15, 15, 3, color, brightness);
+            screen.draw_linex(15, 15, 5, color, brightness);
         }
     }
     else if (show_second == 0 && show_24h == 0 && show_smallsize == 0)
@@ -219,8 +221,8 @@ void Scene_clock::draw()
         screen.draw_number(22, 1, min % 10, color, brightness, 0);
         if (second % 2)
         {
-            screen.draw_line(15, 15, 3, color, brightness);
-            screen.draw_line(15, 15, 5, color, brightness);
+            screen.draw_linex(15, 15, 3, color, brightness);
+            screen.draw_linex(15, 15, 5, color, brightness);
         }
     }
     else if (show_second == 1 && show_24h == 1 && show_smallsize == 0)
@@ -245,10 +247,10 @@ void Scene_clock::draw()
         screen.draw_number(27, 1, second % 10, color, brightness, 0);
         if (second % 2)
         {
-            screen.draw_line(8, 8, 3, color, brightness);
-            screen.draw_line(8, 8, 5, color, brightness);
-            screen.draw_line(20, 20, 3, color, brightness);
-            screen.draw_line(20, 20, 5, color, brightness);
+            screen.draw_linex(8, 8, 3, color, brightness);
+            screen.draw_linex(8, 8, 5, color, brightness);
+            screen.draw_linex(20, 20, 3, color, brightness);
+            screen.draw_linex(20, 20, 5, color, brightness);
         }
     }
     else if (show_second == 1 && show_24h == 0 && show_smallsize == 0)
@@ -274,17 +276,17 @@ void Scene_clock::draw()
         {
             if (t < 10)
             {
-                screen.draw_line(8, 8, 3, color, brightness);
-                screen.draw_line(8, 8, 5, color, brightness);
-                screen.draw_line(20, 20, 3, color, brightness);
-                screen.draw_line(20, 20, 5, color, brightness);
+                screen.draw_linex(8, 8, 3, color, brightness);
+                screen.draw_linex(8, 8, 5, color, brightness);
+                screen.draw_linex(20, 20, 3, color, brightness);
+                screen.draw_linex(20, 20, 5, color, brightness);
             }
             else
             {
-                screen.draw_line(9, 9, 3, color, brightness);
-                screen.draw_line(9, 9, 5, color, brightness);
-                screen.draw_line(21, 21, 3, color, brightness);
-                screen.draw_line(21, 21, 5, color, brightness);
+                screen.draw_linex(9, 9, 3, color, brightness);
+                screen.draw_linex(9, 9, 5, color, brightness);
+                screen.draw_linex(21, 21, 3, color, brightness);
+                screen.draw_linex(21, 21, 5, color, brightness);
             }
         }
     }
@@ -294,10 +296,10 @@ void Scene_clock::draw()
         int passtime = hour * 60 + min;
         double t = passtime * 1.0 / 1440.0;
         int pixels = floor((SCREEN_WIDTH - 1) * t + 0.5);
-        screen.draw_line(0, pixels, 0, color, brightness);
+        screen.draw_linex(0, pixels, 0, color, brightness);
     }
 
-    screen.show();
+    screen.commit();
 }
 
 void Scene_clock::exist()

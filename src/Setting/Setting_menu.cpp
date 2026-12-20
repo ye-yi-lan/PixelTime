@@ -6,6 +6,7 @@ extern Hardware_key hardware_keys[4];
 
 Setting_menu::Setting_menu()
 {
+    screen.set_legal_area(0, 64, 0, 8);
 
     type = Setting_node_type::menu;
 
@@ -24,13 +25,17 @@ Setting_menu::Setting_menu()
     key_moveup.set_key(&hardware_keys[1]);
     key_moveup.set_click_function([&]() {
         pos = (pos + kids.size() - 1) % kids.size();
-        if (kids[pos]->get_name().size() > 6)
+        int width = kids[pos]->get_name().size() * 5 + 5;
+        screen.set_legal_area(0, width, 0, 8);
+        if (width > SCREEN_WIDTH)
         {
-            screen.set_scroll_on();
+            screen.set_scroll();
+            screen.reset_and_scroll_on(millis());
         }
         else
         {
-            screen.set_scroll_off();
+            screen.set_view_pos(0, 0);
+            screen.scroll_off();
         }
     });
 
@@ -38,13 +43,17 @@ Setting_menu::Setting_menu()
     key_movedown.set_key(&hardware_keys[2]);
     key_movedown.set_click_function([&]() {
         pos = (pos + kids.size() + 1) % kids.size();
-        if (kids[pos]->get_name().size() > 6)
+        int width = kids[pos]->get_name().size() * 5 + 5;
+        screen.set_legal_area(0, width, 0, 8);
+        if (width > SCREEN_WIDTH)
         {
-            screen.set_scroll_on();
+            screen.set_scroll();
+            screen.reset_and_scroll_on(millis());
         }
         else
         {
-            screen.set_scroll_off();
+            screen.set_view_pos(0, 0);
+            screen.scroll_off();
         }
     });
 
@@ -80,6 +89,7 @@ void Setting_menu::update()
     key_gointo.update();
     key_moveup.update();
     key_movedown.update();
+    screen.update(millis());
 }
 
 void Setting_menu::draw()
@@ -93,7 +103,7 @@ void Setting_menu::draw()
     screen.clear();
     screen.draw_string(0, 1, kids[pos]->get_name(), Config_manager::rt()->get_CRGB("system.color"),
                        Config_manager::rt()->get_int("system.brightness") / 100.0);
-    screen.show();
+    screen.commit();
 }
 
 void Setting_menu::enter()
@@ -103,13 +113,17 @@ void Setting_menu::enter()
     key_moveup.on();
     key_movedown.on();
 
-    if (kids[pos]->get_name().size() > 6)
+    int width = kids[pos]->get_name().size() * 5 + 5;
+    screen.set_legal_area(0, width, 0, 8);
+    if (width > SCREEN_WIDTH)
     {
-        screen.set_scroll_on();
+        screen.set_scroll();
+        screen.reset_and_scroll_on(millis());
     }
     else
     {
-        screen.set_scroll_off();
+        screen.set_view_pos(0, 0);
+        screen.scroll_off();
     }
 }
 

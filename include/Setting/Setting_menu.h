@@ -2,7 +2,7 @@
 #define _SETTING_MENU_H_
 
 #include "../Software/Virtual_key.h"
-#include "../Software/Virtual_screen.h"
+#include "../Software/Canvas.h"
 #include "Setting_node.h"
 #include <vector>
 
@@ -26,7 +26,7 @@ class Setting_menu : public Setting_node
     Virtual_key key_gointo;
     Virtual_key key_moveup;
     Virtual_key key_movedown;
-    Virtual_screen screen{56};
+    Canvas screen;
 };
 
 #endif

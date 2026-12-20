@@ -28,6 +28,8 @@ Scene_menu::Scene_menu()
     key_enter.off();
 
     pos = 0;
+
+    v_screen.set_legal_area(0,32,0,8);
 }
 
 void Scene_menu::init()
@@ -80,9 +82,9 @@ void Scene_menu::draw()
                         std::min(Config_manager::rt()->get_int("system.brightness") / 100.0 * 1.5, 1.0));
     v_screen.draw_model(X[2], 0, Model_type::icons, pr, Config_manager::rt()->get_CRGB("system.color"),
                         Config_manager::rt()->get_int("system.brightness") / 100.0 * 0.75);
-    v_screen.draw_line(12, 20, 7, Config_manager::rt()->get_CRGB("system.color"),
+    v_screen.draw_linex(12, 20, 7, Config_manager::rt()->get_CRGB("system.color"),
                        Config_manager::rt()->get_int("system.brightness") / 100.0 * 0.5);
-    v_screen.show();
+    v_screen.commit();
 }
 
 void Scene_menu::exist()

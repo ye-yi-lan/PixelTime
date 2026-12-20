@@ -4,12 +4,10 @@
 #include "config.h"
 #include <initializer_list>
 
-class Virtual_screen;
 class Canvas;
 
 class Model
 {
-    friend class Virtual_screen;
     friend class Canvas;
 
   public:

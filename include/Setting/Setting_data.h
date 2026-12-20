@@ -2,7 +2,7 @@
 #define _SETTING_DATA_H_
 
 #include "../Software/Virtual_key.h"
-#include "../Software/Virtual_screen.h"
+#include "../Software/Canvas.h"
 #include "Setting_node.h"
 
 class Setting_data : public Setting_node
@@ -38,7 +38,7 @@ class Setting_data : public Setting_node
     Virtual_key key_confirm;
     Virtual_key key_cancel;
 
-    Virtual_screen screen;
+    Canvas screen;
 };
 
 #endif

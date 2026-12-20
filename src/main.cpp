@@ -4,7 +4,6 @@
 #include "Setting\Config_manager.h"
 #include "Software\Canvas.h"
 #include "Software\Virtual_key.h"
-#include "Software\Virtual_screen.h"
 #include "config.h"
 #include <Arduino.h>
 #include <FastLED.h>
@@ -19,7 +18,7 @@ Hardware_key hardware_keys[4];
 unsigned long aggregate_time = 0;
 
 //---
-Virtual_screen loading;
+Canvas loading;
 Canvas test;
 //---
 
@@ -77,13 +76,20 @@ void setup()
 
     //---
     {
-        loading.draw_loading();
-        loading.show();
-        // screen.show();
-        test.set_legal_area(0,56,0,7);
-        test.set_screen_pos(0,0);
-        test.set_scroll(Canvas::SCROLL_DIRECTION::left,100,false,4);
-        test.set_view_size(32,7);
+        loading.set_legal_area(0, 32, 0, 8);
+        loading.set_screen_pos(0, 0);
+        loading.set_view_size(32, 8);
+        loading.clear();
+        loading.draw_model(0, 0, Model_type::others, 0, Config_manager::rt()->get_CRGB("system.color"),
+                           Config_manager::rt()->get_int("system.brightness") / 100.0);
+        loading.commit();
+        screen.show();
+
+        test.set_legal_area(0, 56, 0, 7);
+        test.set_screen_pos(0, 0);
+        test.set_scroll(Canvas::SCROLL_DIRECTION::left, 100, false, 4);
+        test.set_view_size(32, 7);
+        test.clear();
         test.draw_letter(0, 0, 'H', 0x3f5df9);
         test.draw_letter(5, 0, 'E', 0x505bed);
         test.draw_letter(10, 0, 'L', 0x6359df);
@@ -141,12 +147,6 @@ void loop()
     // test.commit();
 
     screen.show();
-    /*
-    screen.update(begin_time-aggregate_time);
-    screen.clear();
-    screen.show();
-    */
-    //---
 
     aggregate_time = begin_time;
     // unsigned long finish_time=millis();
