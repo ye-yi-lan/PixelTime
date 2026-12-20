@@ -3,6 +3,7 @@
 
 #include "Model\Model_manager.h"
 #include "Scene\Scene_manager.h"
+#include "config.h"
 #include <Arduino.h>
 #include <FastLED.h>
 
@@ -18,12 +19,29 @@ struct Point
 class Canvas
 {
   public:
+    enum class SCROLL_DIRECTION // 内容向哪个方向移动
+    {
+        left,
+        right,
+        up,
+        down,
+        null
+    };
+
+    Canvas();
+    ~Canvas() = default;
+
     void set_legal_area(int x1, int x2, int y1, int y2); // 设置合法的绘制区域（闭区间）
-    void set_view_rect(int x1, int x2, int y1, int y2);  // 单次可展示的范围大小（闭区间）
+    void set_view_size(int w, int h);                    // 设置单次可展示的范围大小（闭区间）
+    void set_view_pos(int x, int y);                     // 设置当前视窗位置（左上角）
     void set_screen_pos(int x, int y);                   // 提交到屏幕的位置（左上角）
-    void set_scroll_speed(int speed);                    // 设置滚动速度（ms/帧）
-    void set_scroll_on(unsigned long now_time);          // 开始滚动
-    void set_scroll_off();                               // 停止滚动
+
+    void set_scroll(SCROLL_DIRECTION direction = SCROLL_DIRECTION::left, int speed = 200, bool once = false,
+                    int white_pixel = 4);             // 设置滚动(speed:ms/帧)
+    void reset_and_scroll_on(unsigned long now_time); // 重置并开始滚动（如果允许）
+    void scroll_on();                                 // 开始滚动（不重置时间）（如果允许）
+    void scroll_off();                                // 停止滚动
+    bool get_scroll_complete();                       // 获取是否滚动完成（仅单次滚动有效）
 
     void draw_number(int x, int y, int number, CRGB color = 0xffffff, float brightness = 1.0, bool is_small = 1,
                      bool is_thin = 0);                                                                        // 绘制数字
@@ -42,14 +60,22 @@ class Canvas
     void commit(); // 提交到leds
 
   private:
-    static CRGB buf[128][16];
-    Rectangle legal_area;    // 合法的绘制区域
-    Rectangle view_size;     // 单次可展示的范围大小
-    Point view_pos;          // 当前展示区域的左上角坐标
-    Point screen_pos;        // 提交到屏幕的位置
-    bool scroll_need;        // 是否需要滚动
-    int scroll_speed;        // 滚动速度(ms/帧)
-    unsigned long last_time; // 上次滚动的时间
+    Rectangle view_area(); // 计算现在的显示范围
+    bool scroll_is();      // 计算现在是否要滚动（综合判断后得出的当前状态）
+
+    static CRGB buf[CANVAS_WIDTH][CANVAS_HIGH];
+    Rectangle legal_area;              // 合法的绘制区域
+    Point view_size;                   // 单次可展示的范围大小
+    Point view_pos;                    // 当前展示区域的左上角坐标
+    Point screen_pos;                  // 提交到屏幕的位置
+    bool scroll_allow;                 // 是否允许滚动（初始化时设置）
+    bool scroll_switch;                // 是否滚动（开关）
+    bool scroll_once;                  // 是否只滚动一次
+    bool scroll_complete;              // 是否已经完成滚动
+    SCROLL_DIRECTION scroll_direction; // 滚动方向
+    int scroll_speed;                  // 滚动速度(ms/帧)
+    int scroll_white;                  // 两次滚动之间的空白像素宽(高)度
+    unsigned long last_time;           // 上次滚动的时间
 };
 
 #endif
