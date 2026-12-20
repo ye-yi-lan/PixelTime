@@ -1,5 +1,8 @@
 #include "Software\Canvas.h"
+#include "Model\Model_manager.h"
 #include "config.h"
+#include "tools.h"
+extern Model_manager model_manager;
 extern CRGB leds[SCREEN_NUM];
 
 CRGB Canvas::buf[CANVAS_WIDTH][CANVAS_HIGH] = {0};
@@ -98,6 +101,126 @@ bool Canvas::get_scroll_complete()
 
 //=====绘图相关接口=====
 
+void Canvas::draw_number(int x, int y, int number, CRGB color, float brightness, bool is_small, bool is_thin)
+{
+    if (number < 0 || number >= 10)
+        return;
+    Model *l = model_manager.get_number(number, is_small, is_thin);
+    draw_model(x, y, l, color, brightness);
+}
+
+void Canvas::draw_letter(int x, int y, char letter, CRGB color, float brightness)
+{
+    Model *l = model_manager.get_letter(letter);
+    draw_model(x, y, l, color, brightness);
+}
+
+void Canvas::draw_interpunction(int x, int y, char interpunction, CRGB color, float brightness)
+{
+    Model *l = model_manager.get_interpunction(interpunction);
+    draw_model(x, y, l, color, brightness);
+}
+
+void Canvas::draw_string(int x, int y, const std::string &str, CRGB color, float brightness)
+{
+    int nx = x;
+    for (size_t i = 0; i < str.size(); i++)
+    {
+        Model *l = nullptr;
+        if ((str[i] >= 'A' && str[i] <= 'Z') || (str[i] >= 'a' && str[i] <= 'z'))
+        {
+            l = model_manager.get_letter(str[i]);
+        }
+        else if (str[i] >= '0' && str[i] <= '9')
+        {
+            l = model_manager.get_number(str[i] - '0', false);
+        }
+        else
+        {
+            l = model_manager.get_interpunction(str[i]);
+        }
+
+        if (l == nullptr)
+        {
+            nx += 4;
+            continue;
+        }
+        draw_model(nx, y, l, color, brightness);
+        nx += l->width + 1;
+    }
+}
+
+void Canvas::draw_icon(int x, int y, Model_type lx, Scene_type id, CRGB color, float brightness)
+{
+    draw_model(x, y, lx, static_cast<int>(id), color, brightness);
+}
+
+void Canvas::draw_model(int x, int y, Model *model, CRGB color, float brightness)
+{
+    if (model == nullptr){
+#ifdef DEBUG
+        Serial.printf("错误--Canvas::draw_model()::该字模指针为空,函数已返回\n");
+#endif
+        return;
+    }
+    CRGB out = change_brightness(color, brightness);
+    for (int i = 0; i < model->high; i++)
+    {
+        for (int j = 0; j < model->width; j++)
+        {
+            if (model->data[j][i])
+            {
+                if (x + j < legal_area.x1 || x + j > legal_area.x2 || y + i < legal_area.y1 || y + i > legal_area.y2)
+                {
+#ifdef DEBUG
+                    Serial.printf("警告--Canvas::draw_model()::画布坐标(%d,%d)不可访问,该像素已被跳过\n",x+j,y+i);
+#endif
+                    continue;
+                }
+                buf[x + j][y + i] = out;
+            }
+        }
+    }
+}
+void Canvas::draw_model(int x, int y, Model_type lx, int id, CRGB color, float brightness)
+{
+    Model *l = model_manager.get_model(lx, id);
+    draw_model(x, y, l, color, brightness);
+}
+
+void Canvas::draw_linex(int x1, int x2, int y, CRGB color, float brightness)
+{
+    if (y < legal_area.y1 || y > legal_area.y2)
+        return;
+    CRGB out = change_brightness(color, brightness);
+    for (int i = max(legal_area.x1, x1); i <= min(legal_area.x2, x2); i++)
+    {
+        buf[i][y] = out;
+    }
+}
+
+void Canvas::draw_liney(int x, int y1, int y2, CRGB color, float brightness)
+{
+    if (x < legal_area.x1 || x > legal_area.x2)
+        return;
+    CRGB out = change_brightness(color, brightness);
+    for (int i = max(legal_area.y1, y1); i <= min(legal_area.y2, y2); i++)
+    {
+        buf[x][i] = out;
+    }
+}
+
+void Canvas::clear()
+{
+    for (int i = legal_area.x1; i <= legal_area.x2; i++)
+    {
+        for (int j = legal_area.y1; j <= legal_area.y2; j++)
+        {
+            buf[i][j] = 0;
+        }
+    }
+}
+
 //=====功能接口=====
 
 void Canvas::update(unsigned long now_time)
@@ -126,8 +249,8 @@ void Canvas::update(unsigned long now_time)
             else if (views.size() == 1)
             {
                 Rectangle main_view = view_area(views[0]);
-                views.push_back(
-                    View{{legal_area.x1, views[0].view_pos.y}, {main_view.width() + scroll_white, views[0].screen_pos.y}});
+                views.push_back(View{{legal_area.x1, views[0].view_pos.y},
+                                     {main_view.width() + scroll_white + views[0].screen_pos.x, views[0].screen_pos.y}});
             }
         }
         if (views[0].view_pos.x > legal_area.x2 + scroll_white && views.size() > 1)
@@ -153,7 +276,8 @@ void Canvas::update(unsigned long now_time)
             {
                 Rectangle main_view = view_area(views[0]);
                 views.push_back(View{{legal_area.x2 - view_size.x + 1, views[0].view_pos.y},
-                                     {SCREEN_WIDTH - (main_view.width() + scroll_white) - view_size.x, views[0].screen_pos.y}});
+                                     {(views[0].screen_pos.x + view_size.x - main_view.width()) - scroll_white - view_size.x,
+                                      views[0].screen_pos.y}});
             }
         }
         if (views[0].view_pos.x + view_size.x - 1 < legal_area.x1 - scroll_white && views.size() > 1)
@@ -163,8 +287,10 @@ void Canvas::update(unsigned long now_time)
         }
         break;
     case SCROLL_DIRECTION::down:
+        // TODO
         break;
     case SCROLL_DIRECTION::up:
+        // TODO
         break;
 
     default:
@@ -174,6 +300,26 @@ void Canvas::update(unsigned long now_time)
 
 void Canvas::commit()
 {
+    fill_solid(leds, SCREEN_NUM, 0x000000);
+    for (auto &view : views)
+    {
+        Rectangle area = view_area(view);
+        int sx = std::max(area.x1, screen_to_world(views[0].screen_pos, view).x);
+        int ex = std::min(area.x2, screen_to_world(views[0].screen_pos + view_size - Point{1, 1}, view).x);
+        int sy = std::max(area.y1, screen_to_world(views[0].screen_pos, view).y);
+        int ey = std::min(area.y2, screen_to_world(views[0].screen_pos + view_size - Point{1, 1}, view).y);
+        sx = std::max(sx, screen_to_world({0, 0}, view).x);
+        ex = std::min(ex, screen_to_world({SCREEN_WIDTH - 1, SCREEN_HIGH - 1}, view).x);
+        sy = std::max(sy, screen_to_world({0, 0}, view).y);
+        ey = std::min(ey, screen_to_world({SCREEN_WIDTH - 1, SCREEN_HIGH - 1}, view).y);
+        for (int i = sx; i <= ex; i++)
+        {
+            for (int j = sy; j <= ey; j++)
+            {
+                leds[screen_to_num(world_to_screen(Point{i, j}, view))] = buf[i][j];
+            }
+        }
+    }
 }
 
 //=====工具函数=====
@@ -191,12 +337,12 @@ bool Canvas::scroll_is()
 
 Point Canvas::world_to_screen(Point p, const View &view)
 {
-    return p - view.view_pos;
+    return p - view.view_pos + view.screen_pos;
 }
 
 Point Canvas::screen_to_world(Point p, const View &view)
 {
-    return p + view.view_pos;
+    return p + view.view_pos - view.screen_pos;
 }
 
 int Canvas::screen_to_num(Point p)
